@@ -27,7 +27,7 @@ class CategoryUpdateRequest extends FormRequest
             "parent_id" => ["nullable", Rule::exists("categories", "id")],
             "slug" => [
                 "required",
-                Rule::unique("categories", "slug")->ignore($this->route('categories'))
+                Rule::unique("categories", "slug")->ignore($this->route('category'))
             ],
 
             "name" => ["required", "string"],

@@ -28,12 +28,12 @@ class ProductController extends ApiController
 
         $data = $productRequest->validated();
 
-        $imagePath = $this->imageService->store(
-            $productRequest->file('image'),
-            'images/product'
-        );
-
-        $data['image'] = $imagePath;
+        if ($productRequest->hasFile('image')) {
+            $data['image'] = $this->imageService->store(
+                $productRequest->file('image'),
+                'images/product'
+            );
+        }
 
         $product = $this->productRepository->store($data);
 

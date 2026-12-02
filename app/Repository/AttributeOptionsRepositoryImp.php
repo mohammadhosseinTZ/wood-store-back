@@ -3,18 +3,28 @@
 namespace App\Repository;
 
 use App\Contracts\Interfaces\AttributeOptionsRepository;
-use App\Contracts\Interfaces\CategoryRepository;
 use App\Models\Attribute;
 use App\Models\AttributeOptions;
-use App\Models\Category;
 
 class AttributeOptionsRepositoryImp implements AttributeOptionsRepository
 {
-
-    public function store($attribute, array $data)
+    public function getAll(Attribute $attribute)
     {
-        $result =AttributeOptions::create($data);
+        return AttributeOptions::where('attribute_id', $attribute->id)
+            ->orderBy('id', 'desc')
+            ->paginate(10);
+    }
+
+    public function store(Attribute $attribute, array $data)
+    {
+        $result = AttributeOptions::create($data);
         return $result;
+    }
+
+    public function update(AttributeOptions $attributeOptions, array $data)
+    {
+        $attributeOptions->update($data);
+        return $attributeOptions;
     }
 
     public function delete(AttributeOptions $attributeOptions)

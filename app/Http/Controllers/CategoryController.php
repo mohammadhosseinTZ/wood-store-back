@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Contracts\Interfaces\CategoryRepository;
+use App\Http\Requests\CategoriesRelatedProductsRequest;
 use App\Http\Requests\CategoryRequest;
 use App\Http\Requests\CategoryUpdateRequest;
+use App\Http\Resources\CategoriesFeaturedResource;
 use App\Models\Category;
 use App\Services\ImageService;
 use Illuminate\Http\Request;
@@ -22,6 +24,10 @@ class CategoryController extends ApiController
     public function index()
     {
         return  $this->successResponse($this->categoryRepository->getAll(), 200);
+    }
+    public function list()
+    {
+        return  $this->successResponse($this->categoryRepository->list(), 200);
     }
     public function store(CategoryRequest $categoryRequest)
     {
@@ -64,10 +70,22 @@ class CategoryController extends ApiController
     }
     public function destroy(Category $category)
     {
+
         $result = $this->categoryRepository->delete($category);
 
         $this->imageService->delete($category->image);
-        
+
         return  $this->successResponse($result, 200);
+    }
+    public function categoriesFeatured()
+    {
+        return $this->successResponse(CategoriesFeaturedResource::collection($this->categoryRepository->categoriesFeatured()), 200);
+    }
+    public function categoriesRelatedProducts(CategoriesRelatedProductsRequest $categoriesRelatedProductsRequest)
+    {
+        return $this->successResponse(
+            $this->categoryRepository->categoriesRelatedProducts($categoriesRelatedProductsRequest->validated()['slug']),
+            200
+        );
     }
 }

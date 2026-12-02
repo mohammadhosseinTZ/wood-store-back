@@ -6,11 +6,15 @@ use App\Contracts\Interfaces\AttributeOptionsRepository;
 use App\Contracts\Interfaces\AttributeRepository;
 use App\Contracts\Interfaces\CategoryRepository;
 use App\Contracts\Interfaces\HeroRepository;
+use App\Contracts\Interfaces\PriceTypeRepository;
+use App\Contracts\Interfaces\ProductPricesRepository;
 use App\Contracts\Interfaces\ProductRepository;
 use App\Repository\AttributeOptionsRepositoryImp;
 use App\Repository\AttributeRepositoryImp;
 use App\Repository\CategoryRepositoryImp;
 use App\Repository\HeroRepositoryImp;
+use App\Repository\PriceTypeRepositoryImp;
+use App\Repository\ProductPricesRepositoryImp;
 use App\Repository\ProductRepositoryImp;
 use Illuminate\Support\ServiceProvider;
 
@@ -40,6 +44,14 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             HeroRepository::class,
             HeroRepositoryImp::class
+        );
+        $this->app->bind(
+            PriceTypeRepository::class,
+            PriceTypeRepositoryImp::class
+        );
+        $this->app->bind(
+            ProductPricesRepository::class,
+            ProductPricesRepositoryImp::class
         );
     }
 

@@ -1,6 +1,7 @@
 
 <?php
 
+use App\Exceptions\ResourceHasRelationsException;
 use App\Http\Controllers\ApiController;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\UniqueConstraintViolationException;
@@ -10,6 +11,7 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\HttpKernel\Exception\MethodNotAllowedHttpException;
+use Illuminate\Database\QueryException;
 
 $apiResponser = new ApiController();
 
@@ -80,6 +82,22 @@ return Application::configure(basePath: dirname(__DIR__))
                 );
             }
         });
+
+        $exceptions->render(function (
+            ResourceHasRelationsException $e,
+            $request
+        ) use ($apiResponser) {
+        
+            if (!$request->is('api/*')) {
+                return null;
+            }
+        
+            return $apiResponser->errorResponse(
+                $e->getMessage(),
+                409
+            );
+        });
+
 
         // Method Not Allowed
         $exceptions->render(function (

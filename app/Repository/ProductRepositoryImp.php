@@ -9,7 +9,7 @@ class ProductRepositoryImp implements ProductRepository
 {
     public function getAll()
     {
-        return Product::orderBy("id" , "desc")->paginate(10);
+        return Product::with(['category.parent'])->orderBy("id" , "desc")->paginate(10);
     }
     public function store(array $data)
     {

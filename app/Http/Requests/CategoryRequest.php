@@ -28,7 +28,7 @@ class CategoryRequest extends FormRequest
             "slug" => ["required", Rule::unique("categories", "slug")],
             "name" => ["required", "string"],
             "description" => ["nullable", "string"],
-            "image" => ["nullable",  'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            "image" => ["required",  'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             "is_active" => ["nullable", "boolean"],
             "sort_order" => ["nullable", "integer"],
         ];

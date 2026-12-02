@@ -11,7 +11,7 @@ class Attribute extends Model
 
     public function options()
     {
-        $this->hasMany(AttributeOptions::class);;
+        return $this->hasMany(AttributeOptions::class);
     }
 
 }

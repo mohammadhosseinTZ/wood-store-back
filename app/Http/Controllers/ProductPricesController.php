@@ -22,20 +22,20 @@ class ProductPricesController extends ApiController
     {
         return $this->successResponse($this->productPricesRepository->store($productPricesRequest->validated()), 200);
     }
-    public function update(ProductPrices $productPrices, ProductPricesRequest $productPricesRequest)
+    public function update(ProductPrices $productPrice, ProductPricesRequest $productPricesRequest)
     {
         return $this->successResponse(
-            $this->productPricesRepository->update($productPrices, $productPricesRequest->validated()),
+            $this->productPricesRepository->update($productPrice, $productPricesRequest->validated()),
             200
         );
     }
-    public function show(ProductPrices $productPrices)
+    public function show(ProductPrices $productPrice)
     {
-        return $this->successResponse($this->productPricesRepository->show($productPrices), 200);
+        return $this->successResponse($this->productPricesRepository->show($productPrice), 200);
     }
-    public function destroy(ProductPrices $productPrices)
+    public function destroy(ProductPrices $productPrice)
     {
-        $result = $this->productPricesRepository->delete($productPrices);
+        $result = $this->productPricesRepository->delete($productPrice);
         return $this->successResponse($result, 200);
     }
 }

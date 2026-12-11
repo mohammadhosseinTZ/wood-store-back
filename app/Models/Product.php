@@ -16,4 +16,16 @@ class Product extends Model
     {
         return $this->belongsTo(Category::class, 'category_id');
     }
+    public function prices()
+    {
+        return $this->hasMany(ProductPrices::class);
+    }
+    public function images()
+    {
+        return $this->hasMany(ProductImage::class);
+    }
+    public function attributes()
+    {
+        return $this->hasMany(ProductAttributes::class);
+    }
 }

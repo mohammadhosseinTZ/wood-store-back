@@ -14,6 +14,10 @@ class AttributeRepositoryImp implements AttributeRepository
     {
         return Attribute::orderBy("id", "desc")->paginate(10);
     }
+    public function list()
+    {
+        return Attribute::with(['options'])->orderBy("id", "desc")->get();
+    }
     public function store(array $data)
     {
         $result = Attribute::create($data);

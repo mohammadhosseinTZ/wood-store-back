@@ -6,7 +6,8 @@ use App\Contracts\Interfaces\CategoryRepository;
 use App\Http\Requests\CategoriesRelatedProductsRequest;
 use App\Http\Requests\CategoryRequest;
 use App\Http\Requests\CategoryUpdateRequest;
-use App\Http\Resources\CategoriesFeaturedResource;
+use App\Http\Resources\CategoriesResource;
+use App\Http\Resources\CategoryMenuResource;
 use App\Models\Category;
 use App\Services\ImageService;
 use Illuminate\Http\Request;
@@ -79,7 +80,15 @@ class CategoryController extends ApiController
     }
     public function categoriesFeatured()
     {
-        return $this->successResponse(CategoriesFeaturedResource::collection($this->categoryRepository->categoriesFeatured()), 200);
+        return $this->successResponse(CategoriesResource::collection($this->categoryRepository->categoriesFeatured()), 200);
+    }
+    public function menu()
+    {
+        return $this->successResponse(CategoryMenuResource::collection($this->categoryRepository->menu()), 200);
+    }
+    public function parents()
+    {
+        return $this->successResponse(CategoriesResource::collection($this->categoryRepository->parents()), 200);
     }
     public function categoriesRelatedProducts(CategoriesRelatedProductsRequest $categoriesRelatedProductsRequest)
     {

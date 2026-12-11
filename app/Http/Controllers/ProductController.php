@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Contracts\Interfaces\ProductRepository;
 use App\Http\Requests\ProductRequest;
 use App\Http\Requests\ProductUpdateRequest;
+use App\Http\Resources\ProductResource;
+use App\Http\Resources\CategoriesResource;
+use App\Models\Category;
 use App\Models\Product;
 use App\Services\ImageService;
 use Illuminate\Http\Request;
@@ -22,6 +25,21 @@ class ProductController extends ApiController
     public function index()
     {
         return  $this->successResponse($this->productRepository->getAll(), 200);
+    }
+    public function tops()
+    {
+        return  $this->successResponse(ProductResource::collection($this->productRepository->tops()), 200);
+    }
+    public function productsByCategoryId(Category $category)
+    {
+
+        $products = $this->productRepository->productsByCategoryId($category);
+
+        return $this->successResponse(
+            CategoriesResource::collection($products),
+            200,
+            'محصولات با موفقیت دریافت شدند.'
+        );
     }
     public function store(ProductRequest $productRequest)
     {
@@ -67,7 +85,7 @@ class ProductController extends ApiController
         $result = $this->productRepository->delete($product);
 
         $this->imageService->delete($product->image);
-        
+
         return  $this->successResponse($result, 200);
     }
 }

@@ -51,11 +51,28 @@ class CategoryRepositoryImp implements CategoryRepository
     }
     public function categoriesFeatured()
     {
-        return Category::with(['parent', 'children'])->where("is_active", 1)->get();
+        return Category::with(['parent', 'children'])
+            ->where("is_active", 1)
+            ->orderByRaw('CASE WHEN sort_order = 0 THEN 1 ELSE 0 END ASC')
+            ->orderBy("sort_order", "asc")
+            ->orderBy("id", "desc")
+            ->limit(5)
+            ->get();
     }
 
     public function categoriesRelatedProducts(string $slug)
     {
-        return Category::with(['children'])->where("slug", $slug)->orderBy("id", "desc")->paginate(10);
+        return Category::with(['children'])->where("slug", $slug)->where("is_active", 1)->orderBy("id", "desc")->paginate(10);
+    }
+    public function menu()
+    {
+        return Category::with(['children'])->where("is_active", 1)->orderBy("id", "desc")->get();
+    }
+    public function parents()
+    {
+        return Category::whereNull("parent_id")
+        ->where("is_active", 1)
+        ->orderBy("id", "desc")
+        ->get();
     }
 }

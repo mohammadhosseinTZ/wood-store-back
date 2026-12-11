@@ -19,6 +19,10 @@ class AttributeController extends ApiController
     {
         return $this->successResponse($this->attributeRepository->getAll(), 200);
     }
+    public function list()
+    {
+        return $this->successResponse($this->attributeRepository->list(), 200);
+    }
     public function store(AttributeRequest $attributeRequest)
     {
         return $this->successResponse($this->attributeRepository->store($attributeRequest->validated()), 200);

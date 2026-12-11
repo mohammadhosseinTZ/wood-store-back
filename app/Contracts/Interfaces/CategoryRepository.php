@@ -11,6 +11,8 @@ interface CategoryRepository
     public function show(\App\Models\Category $Category);
     public function list();
     public function categoriesFeatured();
+    public function menu();
+    public function parents();
 
     public function categoriesRelatedProducts(string $slug);
 }

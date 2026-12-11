@@ -18,6 +18,10 @@ class PriceTypeController extends ApiController
     {
         return $this->successResponse($this->priceTypeRepository->getAll(), 200);
     }
+    public function list()
+    {
+        return $this->successResponse($this->priceTypeRepository->list(), 200);
+    }
     public function store(PriceTypeRequest $priceTypeRequest)
     {
         return $this->successResponse($this->priceTypeRepository->store($priceTypeRequest->validated()), 200);

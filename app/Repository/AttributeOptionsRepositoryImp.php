@@ -11,8 +11,7 @@ class AttributeOptionsRepositoryImp implements AttributeOptionsRepository
     public function getAll(Attribute $attribute)
     {
         return AttributeOptions::where('attribute_id', $attribute->id)
-            ->orderBy('id', 'desc')
-            ->paginate(10);
+            ->orderBy('id', 'desc')->get();
     }
 
     public function store(Attribute $attribute, array $data)

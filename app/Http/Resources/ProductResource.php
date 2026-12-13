@@ -26,6 +26,8 @@ class ProductResource extends JsonResource
             'short_description' => $this->short_description,
             'slug' => $this->slug,
             'status' => $this->status,
+            'images' => $this->images,
+            'category' => new CategoriesResource( $this ->category) ,
             'attributes' => ProductAttributeResource::collection(
                 $this->whenLoaded('attributes')
             ),

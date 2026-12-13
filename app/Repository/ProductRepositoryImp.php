@@ -23,18 +23,17 @@ class ProductRepositoryImp implements ProductRepository
     public function productsByCategoryId(Category $category)
     {
 
-        $categories = Category::with([
-            'products.prices.priceType',
-            'products.attributes.attributeOption.attribute',
+        $products = Product::with([
+            'prices',
+            'attributes.attributeOption.attribute',
         ])
             ->where(function ($query) use ($category) {
-                $query->where('id', $category->id)
-                    ->orWhere('parent_id', $category->id);
+                $query->where('category_id', $category->id);
             })
-            ->has('products')
-            ->get();
+            ->orderBy("id", "desc")
+            ->paginate(10);
 
-        return $categories;
+        return $products;
     }
     public function store(array $data)
     {
@@ -53,6 +52,17 @@ class ProductRepositoryImp implements ProductRepository
     public function delete(Product $product)
     {
         $product->delete();
+        return $product;
+    }
+    public function bySlug(string $slug)
+    {
+        $product = Product::with([
+            'category.parent',
+            'prices.priceType',
+            'attributes.attributeOption.attribute',
+            'images'
+        ])->where("slug", $slug)->where("status", 1)->first();
+
         return $product;
     }
 }

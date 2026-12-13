@@ -11,4 +11,5 @@ interface ProductRepository
     public function delete(\App\Models\Product $product);
     public function show(\App\Models\Product $product);
     public function productsByCategoryId(\App\Models\Category $category);
+    public function bySlug(string $slug);
 }

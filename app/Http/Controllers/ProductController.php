@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Contracts\Interfaces\ProductRepository;
+use App\Http\Requests\ProductBySlugRequest;
 use App\Http\Requests\ProductRequest;
 use App\Http\Requests\ProductUpdateRequest;
 use App\Http\Resources\ProductResource;
@@ -32,14 +33,15 @@ class ProductController extends ApiController
     }
     public function productsByCategoryId(Category $category)
     {
-
         $products = $this->productRepository->productsByCategoryId($category);
 
-        return $this->successResponse(
-            CategoriesResource::collection($products),
-            200,
-            'محصولات با موفقیت دریافت شدند.'
-        );
+        return response()->json([
+            'status' => 200,
+            'message' => null,
+            'data' => ProductResource::collection($products)
+                ->response()
+                ->getData(true),
+        ]);
     }
     public function store(ProductRequest $productRequest)
     {
@@ -87,5 +89,11 @@ class ProductController extends ApiController
         $this->imageService->delete($product->image);
 
         return  $this->successResponse($result, 200);
+    }
+    public function bySlug(ProductBySlugRequest $productBySlugRequest)
+    {
+        $result = $this->productRepository->bySlug($productBySlugRequest->validated()['slug']);
+
+        return  $this->successResponse(new ProductResource($result), 200);
     }
 }

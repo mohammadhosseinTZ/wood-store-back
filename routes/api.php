@@ -30,8 +30,9 @@ Route::post("/attributes/{attribute}/options", [AttributeOptionsController::clas
 Route::put("/attributes/{attributeOptions}/options", [AttributeOptionsController::class, "update"]);
 Route::delete("/attributes/{attributeOptions}/options", [AttributeOptionsController::class, "destroy"]);
 
-Route::get("/products/byCategoryId/{category}", [ProductController::class, "productsByCategoryId"]);
+Route::post("/products/byCategoryId/{category}", [ProductController::class, "productsByCategoryId"]);
 Route::get("/products/tops", [ProductController::class, "tops"]);
+Route::post("/products/bySlug", [ProductController::class, "bySlug"]);
 Route::apiResource("products", ProductController::class);
 Route::apiResource("productAttributes", ProductAttributeController::class);
 Route::post('/products/{product}/images', [ProductImageController::class, 'store']);

@@ -7,11 +7,9 @@ use App\Http\Requests\ProductBySlugRequest;
 use App\Http\Requests\ProductRequest;
 use App\Http\Requests\ProductUpdateRequest;
 use App\Http\Resources\ProductResource;
-use App\Http\Resources\CategoriesResource;
 use App\Models\Category;
 use App\Models\Product;
 use App\Services\ImageService;
-use Illuminate\Http\Request;
 
 class ProductController extends ApiController
 {

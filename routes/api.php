@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AttributeController;
 use App\Http\Controllers\AttributeOptionsController;
 use App\Http\Controllers\CategoryController;
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::get("/categories/featured", [CategoryController::class, "categoriesFeatured"]);
 
-Route::post("/categories/related_products", [CategoryController::class, "categoriesRelatedProducts"]);
+Route::post("/categories/bySlug", [CategoryController::class, "bySlug"]);
 
 Route::get("/categories/list", [CategoryController::class, "list"]);
 Route::get("/categories/parents", [CategoryController::class, "parents"]);
@@ -45,6 +46,14 @@ Route::apiResource("site_infos", SiteInfoController::class);
 Route::get("/price_types/list", [PriceTypeController::class, "list"]);
 Route::apiResource("price_types", PriceTypeController::class);
 Route::apiResource("product_price", ProductPricesController::class);
+
+Route::get("/articles", [ArticleController::class, "index"]);
+Route::get("/articles/{article}", [ArticleController::class, "show"]);
+Route::put("/articles/{article}", [ArticleController::class, "update"]);
+Route::post("/articles", [ArticleController::class, "store"]);
+Route::delete("/articles/{article}", [ArticleController::class, "delete"]);
+Route::post('/articles/upload-image', [ArticleController::class, 'uploadImage']);
+
 
 Route::get('/user', function (Request $request) {
     return $request->user();

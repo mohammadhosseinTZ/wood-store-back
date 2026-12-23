@@ -14,5 +14,5 @@ interface CategoryRepository
     public function menu();
     public function parents();
 
-    public function categoriesRelatedProducts(string $slug);
+    public function bySlug(string $category_id);
 }

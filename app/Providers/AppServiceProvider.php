@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Contracts\Interfaces\ArticleRepository;
 use App\Contracts\Interfaces\AttributeOptionsRepository;
 use App\Contracts\Interfaces\AttributeRepository;
 use App\Contracts\Interfaces\CategoryRepository;
@@ -12,6 +13,7 @@ use App\Contracts\Interfaces\ProductImagesRepository;
 use App\Contracts\Interfaces\ProductPricesRepository;
 use App\Contracts\Interfaces\ProductRepository;
 use App\Contracts\Interfaces\SiteInfoRepository;
+use App\Repository\ArticleRepositoryImp;
 use App\Repository\AttributeOptionsRepositoryImp;
 use App\Repository\AttributeRepositoryImp;
 use App\Repository\CategoryRepositoryImp;
@@ -70,6 +72,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(
             SiteInfoRepository::class,
             SiteInfoRepositoryImp::class
+        );
+        $this->app->bind(
+            ArticleRepository::class,
+            ArticleRepositoryImp::class
         );
     }
 

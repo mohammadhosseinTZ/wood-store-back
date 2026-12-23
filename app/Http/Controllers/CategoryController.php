@@ -8,9 +8,9 @@ use App\Http\Requests\CategoryRequest;
 use App\Http\Requests\CategoryUpdateRequest;
 use App\Http\Resources\CategoriesResource;
 use App\Http\Resources\CategoryMenuResource;
+use App\Http\Resources\ProductResource;
 use App\Models\Category;
 use App\Services\ImageService;
-use Illuminate\Http\Request;
 
 class CategoryController extends ApiController
 {
@@ -90,10 +90,10 @@ class CategoryController extends ApiController
     {
         return $this->successResponse(CategoriesResource::collection($this->categoryRepository->parents()), 200);
     }
-    public function categoriesRelatedProducts(CategoriesRelatedProductsRequest $categoriesRelatedProductsRequest)
+    public function bySlug(CategoriesRelatedProductsRequest $categoriesRelatedProductsRequest)
     {
         return $this->successResponse(
-            $this->categoryRepository->categoriesRelatedProducts($categoriesRelatedProductsRequest->validated()['slug']),
+            $this->categoryRepository->bySlug($categoriesRelatedProductsRequest->validated()['slug']),
             200
         );
     }

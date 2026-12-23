@@ -22,15 +22,16 @@ class ProductRepositoryImp implements ProductRepository
     }
     public function productsByCategoryId(Category $category)
     {
+        $categoryIds = Category::where('parent_id', $category->id)
+            ->pluck('id')
+            ->push($category->id);
 
         $products = Product::with([
             'prices',
             'attributes.attributeOption.attribute',
         ])
-            ->where(function ($query) use ($category) {
-                $query->where('category_id', $category->id);
-            })
-            ->orderBy("id", "desc")
+            ->whereIn('category_id', $categoryIds)
+            ->orderBy('id', 'desc')
             ->paginate(10);
 
         return $products;

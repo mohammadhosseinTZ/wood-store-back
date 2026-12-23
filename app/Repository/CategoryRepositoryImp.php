@@ -60,9 +60,9 @@ class CategoryRepositoryImp implements CategoryRepository
             ->get();
     }
 
-    public function categoriesRelatedProducts(string $slug)
+    public function bySlug(string $slug)
     {
-        return Category::with(['children'])->where("slug", $slug)->where("is_active", 1)->orderBy("id", "desc")->paginate(10);
+        return Category::with(['children'])->where("slug", $slug)->where("is_active", 1)->orderBy("id", "desc")->first();
     }
     public function menu()
     {
@@ -71,8 +71,8 @@ class CategoryRepositoryImp implements CategoryRepository
     public function parents()
     {
         return Category::whereNull("parent_id")
-        ->where("is_active", 1)
-        ->orderBy("id", "desc")
-        ->get();
+            ->where("is_active", 1)
+            ->orderBy("id", "desc")
+            ->get();
     }
 }

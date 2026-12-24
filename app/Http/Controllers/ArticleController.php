@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Contracts\Interfaces\ArticleRepository;
 use App\Http\Requests\ArticleRequest;
 use App\Http\Requests\UploadImageArticleRequest;
+use App\Http\Resources\ArticleResource;
 use App\Models\Article;
 use App\Services\ImageService;
 
@@ -24,6 +25,11 @@ class ArticleController extends ApiController
         $result = $this->successResponse($this->articleRepository->getAll(), 200);
 
         return $result;
+    }
+    public function tops()
+    {
+        $result = ArticleResource::collection($this->articleRepository->tops());
+        return $this->successResponse($result, 200);
     }
     public function show(Article $article)
     {
@@ -63,7 +69,6 @@ class ArticleController extends ApiController
     }
     public function store(ArticleRequest $articleRequest)
     {
-        // return $articleRequest->validated();
 
         $data = $articleRequest->validated();
 

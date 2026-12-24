@@ -47,6 +47,7 @@ Route::get("/price_types/list", [PriceTypeController::class, "list"]);
 Route::apiResource("price_types", PriceTypeController::class);
 Route::apiResource("product_price", ProductPricesController::class);
 
+Route::get("/articles/tops", [ArticleController::class, "tops"]);
 Route::get("/articles", [ArticleController::class, "index"]);
 Route::get("/articles/{article}", [ArticleController::class, "show"]);
 Route::put("/articles/{article}", [ArticleController::class, "update"]);

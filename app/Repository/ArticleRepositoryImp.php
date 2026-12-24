@@ -11,6 +11,11 @@ class ArticleRepositoryImp implements ArticleRepository
     {
         return Article::orderBy("id", "desc")->paginate(10);
     }
+    public function tops()
+    {
+        return Article::orderBy("id", "desc")->where("status", 1)
+            ->limit(10)->get();
+    }
 
     public function store(array $data)
     {
@@ -31,5 +36,4 @@ class ArticleRepositoryImp implements ArticleRepository
         $article->delete();
         return $article;
     }
-
 }
